@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindWell</title>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="icon" type="image/png" href="pics/mindwelllogo.png">
+
+</head>
+<body>
+  <nav>
+        <div class="logo">
+        <img src="pics/mindwelllogo.png" alt="MindWell Logo">
+        <span class="MindWell">MindWell</span>
+        </div>
+      
+        <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Login</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="contact.html">Contact</a>
+        <a href="about.html">About Us</a>
+        <a href="logout.html">Log Out</a>
+        
+        </div>
+    </nav>
+    
+    <div class="one">
+    <img src="pics/bgimage.png"/>
+    <div class="text-over">
+    <h1>Your mind matters-You're not alone</h1>
+    <p>"A Safe Space for every Emotion"</p>
+    <h2>MENTAL HEALTH</h2>
+    <p>Mental health is an essential part of our overall well-being. It influences how we think, feel, and respond to life’s challenges. Taking care of our mind is just as important as caring for our body. Whether it’s through rest, talking to someone we trust, or seeking professional help, every step toward emotional balance matters. Remember, it’s okay to ask for support — healing begins with small, compassionate actions toward yourself.</p>
+    </div>
+    </div>
+
+  <div class="forms-container">
+
+  <!-- Issue Form Card -->
+  <div class="card">
+    <h3>Report an Issue</h3>
+    <form id="issueForm">
+      <label for="type">Issue Type</label>
+      <input type="text" id="type" placeholder="Issue Type" required>
+      <label for="severity">Severity</label>
+      <input type="text" id="severity" placeholder="Severity" required>
+      <label for="description">Description</label>
+      <textarea id="description" placeholder="Describe your issue" required></textarea>
+      <button type="submit">Submit Issue</button>
+    </form>
+  </div>
+
+  <!-- Mood Tracker Card -->
+  <div class="card mood-box">
+    <h3>Mood Tracker</h3>
+    <label for="mood">Your Mood (1-10)</label>
+    <input type="number" id="mood" min="1" max="10">
+    <button id="saveMood">Save Mood</button>
+  </div>
+
+</div>
+
+<script src="home.js"></script>
+
+
+<!-- Include dashboard.js -->
+
+
+
+</body>
+</html>

@@ -1,0 +1,247 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap');
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* BODY */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #89f7fe, #66a6ff);
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 50px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav .logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #3a7bd5;
+}
+
+.nav-links a {
+  margin-left: 25px;
+  text-decoration: none;
+  font-weight: 500;
+  color: #333;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #2575fc;
+}
+
+/* HERO SECTION */
+.one {
+  position: relative;
+  width: 100%;
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.one img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(70%);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.text-over {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 25px;
+  padding: 40px 35px;
+  text-align: center;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+.text-over h1 {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #3a7bd5;
+}
+
+.text-over h2 {
+  font-size: 28px;
+  margin: 15px 0;
+  color: #2575fc;
+}
+
+.text-over p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555;
+}
+
+/* FORM CARDS */
+.forms-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  margin: 50px auto 80px;
+  width: 90%;
+}
+
+/* CARD STYLE */
+.card {
+  background: #fff;
+  padding: 30px 25px;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  flex: 1 1 400px;
+  max-width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+}
+
+/* FLOATING LABELS */
+.card input, .card textarea, .card input[type=number] {
+  width: 100%;
+  padding: 15px 15px 15px 12px;
+  font-size: 15px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.card input:focus, .card textarea:focus {
+  border-color: #3a7bd5;
+  box-shadow: 0 0 8px rgba(58,123,213,0.3);
+}
+
+.card label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+  color: #555;
+}
+
+/* BUTTONS */
+.card button {
+  padding: 14px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+/* MOOD TRACKER SLIDER STYLE */
+.mood-box input[type=number] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.mood-box input[type=number]:focus {
+  border-color: #3a7bd5;
+  box-shadow: 0 0 8px rgba(58,123,213,0.3);
+}
+
+/* HISTORY BOXES */
+#moodHistory, #issuesHistory {
+  max-width: 450px;
+  margin: 20px auto;
+  background: #fff;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  font-size: 14px;
+  color: #333;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .forms-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .text-over h1 {
+    font-size: 28px;
+  }
+  .text-over h2 {
+    font-size: 20px;
+  }
+  .text-over p {
+    font-size: 14px;
+  }
+}
+
+/* Logo container */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Logo image */
+.logo img {
+    width: 70px;
+    height: auto;
+}
+
+/* Website name */
+.MindWell {
+    font-size: 22px;
+    font-weight: bold;
+    color: #2c7a7b;
+    font-family: 'Poppins', sans-serif;
+}

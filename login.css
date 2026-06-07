@@ -1,0 +1,187 @@
+/* Reset default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Body styling with full background image */
+body {
+  height: 100vh;
+  width: 100%;
+  background: url('https://images.unsplash.com/photo-mental-health.jpg') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* Optional: overlay to darken the background for better readability */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4); /* dark overlay */
+  z-index: 0;
+}
+
+/* Navigation bar */
+nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+nav .logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #ff4d6d;
+}
+
+nav .nav-links a {
+  text-decoration: none;
+  margin-left: 20px;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav .nav-links a:hover {
+  color: #ff4d6d;
+}
+
+/* Heading */
+h1 {
+  margin: 80px 0 20px 0;
+  color: #fff;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+  font-size: 2.5rem;
+  z-index: 1;
+  position: relative;
+}
+
+/* Form styling */
+.formm {
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  width: 350px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 1; /* ensure form is above overlay */
+}
+
+/* Input fields */
+.formm .one, .formm .two {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.formm label {
+  font-weight: bold;
+  color: #333;
+}
+
+.formm input {
+  padding: 10px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.formm input:focus {
+  border-color: #ff4d6d;
+  box-shadow: 0 0 5px rgba(255,77,109,0.5);
+  outline: none;
+}
+
+/* Forgot password link */
+.formm a {
+  text-align: center;
+  text-decoration: none;
+  color: #ff4d6d;
+  font-size: 0.9rem;
+}
+
+.formm a:hover {
+  text-decoration: underline;
+}
+
+/* Login button */
+.formm button {
+  padding: 12px;
+  background-color: #ff4d6d;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.formm button:hover {
+  background-color: #e04362;
+}
+
+/* Responsive design */
+@media (max-width: 400px) {
+  .formm {
+    width: 90%;
+    padding: 30px 20px;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav .nav-links {
+    margin-top: 10px;
+  }
+
+  nav .nav-links a {
+    margin-left: 0;
+    margin-right: 15px;
+  }
+}
+
+/* Logo container */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Logo image */
+.logo img {
+    width: 70px;
+    height: auto;
+}
+
+/* Website name */
+.MindWell {
+    font-size: 22px;
+    font-weight: bold;
+    color: #2c7a7b;
+    font-family: 'Poppins', sans-serif;
+}

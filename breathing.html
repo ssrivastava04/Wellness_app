@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Breathing Exercise - MindWell</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .breathing-container {
+      max-width: 600px;
+      margin: 2rem auto;
+      text-align: center;
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    }
+    .circle {
+      width: 150px;
+      height: 150px;
+      background: #4aa0a4;
+      margin: 2rem auto;
+      border-radius: 50%;
+      transition: transform 4s ease-in-out;
+    }
+    button {
+      background-color: #4aa0a4;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #3a7d7f;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">MindWell ♥</div>
+    <a href="dashboard.html">Dashboard</a>
+  </nav>
+
+  <div class="breathing-container">
+    <h2>Breathing Exercise</h2>
+    <p>Follow the circle: Inhale → Hold → Exhale → Hold</p>
+    <div class="circle" id="circle"></div>
+    <button id="startBtn">Start Exercise</button>
+  </div>
+
+  <script>
+    const circle = document.getElementById("circle");
+    const startBtn = document.getElementById("startBtn");
+
+    startBtn.addEventListener("click", () => {
+      let grow = true;
+      let count = 0;
+      startBtn.disabled = true;
+
+      const interval = setInterval(() => {
+        if(grow) {
+          circle.style.transform = "scale(1.5)";
+        } else {
+          circle.style.transform = "scale(1)";
+        }
+        grow = !grow;
+        count++;
+        if(count >= 8) { // 4 inhale/exhale cycles
+          clearInterval(interval);
+          circle.style.transform = "scale(1)";
+          startBtn.disabled = false;
+        }
+      }, 4000); // 4 seconds per inhale/exhale
+    });
+  </script>
+</body>
+</html>

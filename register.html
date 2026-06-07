@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindWell</title>
+  <link rel="stylesheet" href="register.css"/>
+  <link rel="icon" type="image/png" href="pics/mindwelllogo.png">
+
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+        <img src="pics/mindwelllogo.png" alt="MindWell Logo">
+        <span class="MindWell">MindWell</span>
+        </div>
+      
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="register.html">Register</a>
+      <a href="login.html">Login</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="contact.html">Contact</a>
+      <a href="about.html">About Us</a>
+      <a href="logout.html">Log Out</a>
+    </div>
+  </nav>
+
+  <h1>Register</h1>
+
+  <!-- ✅ FORM ID ADDED -->
+  <form class="formm" id="registerForm">
+
+    <div class="one">
+      <label>Name</label>
+      <input type="text" id="name" placeholder="Full Name" required>
+    </div>
+
+    <div class="two">
+      <label>Mobile</label>
+      <input type="number" id="mobile" placeholder="Mobile" required>
+    </div>
+
+    <div class="three">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="Email" required>
+    </div>
+
+    <div class="four">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Password" required>
+    </div>
+
+    <button type="submit">Submit</button>
+
+  </form>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      console.log("Register form submitted"); // DEBUG
+
+      const name = document.getElementById("name").value;
+      const mobile = document.getElementById("mobile").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      try {
+        const res = await fetch("http://localhost:5000/api/auth/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, mobile, email, password })
+        });
+
+        const data = await res.json();
+        alert(data.message);
+
+        if (res.ok) {
+          window.location.href = "login.html";
+        }
+
+      } catch (err) {
+        console.error(err);
+        alert("Server not responding");
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+/* style.css */
+
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body */
+body {
+  background: #f0f7f7;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #4aa0a4;
+  padding: 1rem 2rem;
+  color: #fff;
+}
+
+nav .logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #ffeb3b;
+}
+
+/* Dashboard Section */
+.dashboard {
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+}
+
+/* Headings */
+.dashboard h1 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #2c3e50;
+}
+
+.dashboard h2 {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #34495e;
+}
+
+/* Forms */
+.issue-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.issue-form label {
+  font-weight: 600;
+}
+
+.issue-form input,
+.issue-form select,
+.issue-form textarea,
+.issue-form button {
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.issue-form textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.issue-form button {
+  background-color: #4aa0a4;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.issue-form button:hover {
+  background-color: #3a7d7f;
+}
+
+#issueResponse {
+  margin-top: 0.5rem;
+  color: green;
+  font-weight: 600;
+}
+
+/* Mood Tracker */
+.mood-tracker {
+  margin-top: 2rem;
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.mood-tracker label {
+  font-weight: 600;
+}
+
+.mood-tracker input[type="range"] {
+  width: 100%;
+  margin: 0.5rem 0;
+}
+
+.mood-tracker button {
+  background-color: #4aa0a4;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+
+.mood-tracker button:hover {
+  background-color: #3a7d7f;
+}
+
+/* Activities */
+.activities {
+  margin-top: 2rem;
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.activities ul {
+  list-style: none;
+}
+
+.activities li {
+  margin-bottom: 0.8rem;
+}
+
+.activities a {
+  text-decoration: none;
+  color: #4aa0a4;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.activities a:hover {
+  color: #3a7d7f;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav a {
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+
+  .dashboard {
+    padding: 0 1rem;
+  }
+}
+
+/* Logo container */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Logo image */
+.logo img {
+    width: 70px;
+    height: auto;
+}
+
+/* Website name */
+.MindWell {
+    font-size: 22px;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+}

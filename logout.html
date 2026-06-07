@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Logout | MindWell</title>
+  <link rel="stylesheet" href="logout.css">
+  <link rel="icon" type="image/png" href="pics/mindwelllogo.png">
+
+</head>
+<body class="logout-body">
+
+  <div class="logout-box">
+    <h1>You’ve been logged out</h1>
+    <p>Take care of yourself. You can always come back 💚</p>
+
+    <a href="login.html" class="btn">Login Again</a>
+    <a href="index.html" class="btn secondary">Go to Home</a>
+  </div>
+
+  <script>
+    // Clear stored login data
+    localStorage.clear();
+    sessionStorage.clear();
+
+    setTimeout(() => {
+  window.location.href = "index.html";
+}, 3000);
+
+  </script>
+
+</body>
+</html>

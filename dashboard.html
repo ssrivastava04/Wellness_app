@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard - MindWell</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="icon" type="image/png" href="pics/mindwelllogo.png">
+
+</head>
+<body>
+  <nav>
+    <div class="logo">
+        <img src="pics/mindwelllogo.png" alt="MindWell Logo">
+        <span class="MindWell">MindWell</span>
+        </div>
+    <div>
+    <a href="index.html">Home</a>
+    <a href="register.html">Register</a>
+    <a href="login.html">Login</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="contact.html">Contact</a>
+    <a href="about.html">About Us</a>
+    <a href="logout.html">Log Out</a>
+    </div>
+    
+  </nav>
+
+  <section class="dashboard">
+    <h1>Welcome, <span id="username">User</span></h1>
+
+    <!-- Submit Issue -->
+    <div class="issue-form">
+      <h2>Submit Your Issue</h2>
+      <form id="issueForm">
+        <label for="type">Type of Issue:</label>
+        <select id="type" required>
+          <option value="Stress">Stress</option>
+          <option value="Anxiety">Anxiety</option>
+          <option value="Depression">Depression</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="severity">Severity:</label>
+        <select id="severity" required>
+          <option value="Mild">Mild</option>
+          <option value="Moderate">Moderate</option>
+          <option value="Severe">Severe</option>
+        </select>
+
+        <label for="description">Description:</label>
+        <textarea id="description" placeholder="Describe your issue..." required></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+      <div id="issueResponse"></div>
+    </div>
+
+    <!-- Mood Tracker -->
+    <div class="mood-tracker">
+      <h2>Mood Tracker</h2>
+      <label for="mood">How do you feel today?</label>
+      <input type="range" id="mood" min="1" max="10">
+      <span id="moodValue">5</span>
+      <button id="saveMood">Save Mood</button>
+    </div>
+
+    <!-- Activities / Exercises -->
+    <div class="activities">
+      <h2>Mindfulness Exercises</h2>
+      <ul>
+        <li><a href="meditation.html">5-Minute Meditation</a></li>
+        <li><a href="breathing.html">Breathing Exercise</a></li>
+        <li><a href="journaling.html">Daily Journaling</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <script src="dashboard.js">
+    document.getElementById("saveJournal").addEventListener("click", async () => {
+    const text = document.getElementById("journalInput").value;
+    if (!text) return alert("Please write something!");
+
+    const token = localStorage.getItem('token');
+    const response = await fetch('http://localhost:5000/api/journal', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': token
+        },
+        body: JSON.stringify({ text })
+    });
+    const data = await response.json();
+    alert(data.message);
+    document.getElementById("journalInput").value = "";
+    loadJournalEntries(); // function to reload user's entries
+});
+
+
+  </script>
+</body>
+</html>
